@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -39,4 +40,30 @@ class AuthController extends Controller
 
         return redirect('/register')->with('success', 'Account created successfully!');
     }
+
+    // Show login page
+public function showLogin()
+{
+    return view('auth.login');
+}
+
+// Login user
+public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
+
+    if (Auth::attempt($credentials)) {
+
+        $request->session()->regenerate();
+
+        return redirect('/')->with('success', 'Welcome back to BookNest!');
+    }
+
+    return back()->withErrors([
+        'email' => 'The provided email or password is incorrect.',
+    ])->onlyInput('email');
+}
 }
