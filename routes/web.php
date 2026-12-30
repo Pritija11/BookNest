@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/register');
+Route::get('/', HomeController::class)->name('home');
 
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->name('register');

@@ -109,7 +109,7 @@
 
         <p class="text-center text-gray-600 mt-6">
             Already have an account?
-            <a href="#" class="text-[#A47728] font-semibold hover:underline">
+            <a href="{{ route('login') }}" class="text-[#A47728] font-semibold hover:underline">
                 Login
             </a>
         </p>
