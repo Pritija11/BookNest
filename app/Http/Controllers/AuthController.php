@@ -56,11 +56,16 @@ public function login(Request $request)
     ]);
 
     if (Auth::attempt($credentials)) {
+    $request->session()->regenerate();
 
-        $request->session()->regenerate();
-
-        return redirect('/')->with('success', 'Welcome back to BookNest!');
+    if (auth()->user()->role === 'admin') {
+        return redirect()->route('admin.dashboard')
+            ->with('success', 'Welcome to the admin dashboard!');
     }
+
+    return redirect()->route('home')
+        ->with('success', 'Welcome back to BookNest!');
+}
 
     return back()->withErrors([
         'email' => 'The provided email or password is incorrect.',

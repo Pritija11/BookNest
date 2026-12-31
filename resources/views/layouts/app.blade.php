@@ -11,13 +11,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-[#FFFCF3] text-[#49372C]">
+<body class="min-h-screen flex flex-col bg-[#FFFCF3] text-[#49372C]">
 
     <!-- Shared Navbar -->
     @include('partials.navbar')
 
     <!-- Page Content -->
-    <main>
+    <main class="flex-1">
         @yield('content')
     </main>
 
